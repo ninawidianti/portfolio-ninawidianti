@@ -1,6 +1,7 @@
 import React from "react";
 
 // === Import gambar dummy (ganti nanti sesuai proyek kamu) ===
+import kampungadat from "../assets/kampung-adat.jpg";
 import desaImg from "../assets/desa-wisata.jpg";
 import pisangmeledak from "../assets/pisang-meledak.jpg";
 import shopImg from "../assets/online-shop.jpg";
@@ -13,6 +14,13 @@ import withmeImg from "../assets/withme.jpg";
 import logoImg from "../assets/logo-rekubi.jpg";
 
 const projects = [
+  {
+    title: "Virtual Tour Perkampungan Adat Sijunjung",
+    category: "Virtual Tour | Projek Program Inovillage (2024) - Hipster",
+    desc: `Virtual Tour Perkampungan Adat Sijunjung berbasis web ini menghadirkan pengalaman interaktif untuk menjelajahi keindahan dan kearifan budaya Minangkabau secara daring. Melalui tampilan 360 derajat, pengunjung dapat berjalan menyusuri deretan Rumah Gadang, melihat detail arsitektur tradisional, serta mengenal kehidupan masyarakat adat tanpa harus datang langsung ke lokasi. Platform ini menjadi sarana edukatif dan promosi wisata yang memudahkan siapa pun untuk menikmati pesona Perkampungan Adat Sijunjung dengan cara modern dan menarik.`,
+    image: kampungadat,
+    virtualTour: "https://kampungadat.sajalankasih.id/virtual-tour",
+  },
   {
     title: "Aplikasi Desa Wisata Sanjai",
     category: "MOBILE | Projek Tugas Akhir (2025) - Fullstack",
@@ -105,7 +113,7 @@ function Projects() {
       <h2>Projek Saya</h2>
       <div className="project-grid">
         {projects.map((p, index) => (
-          <div key={index} className="project-card">
+          <div key={index} className={`project-card ${p.highlight ? "highlight-card" : ""}`}>
             <div className="project-img-container">
               <img src={p.image} alt={p.title} className="project-img" />
             </div>
@@ -129,6 +137,17 @@ function Projects() {
                     🎨 Figma
                   </a>
                 )}
+                {p.virtualTour && (
+                  <a
+                    href={p.virtualTour}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-link tour"
+                  >
+                    🌐 Virtual Tour
+                  </a>
+                )}
+
               </div>
             </div>
           </div>
