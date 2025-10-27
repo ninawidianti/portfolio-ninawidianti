@@ -22,6 +22,7 @@ function Navbar() {
         <li><a href="#hero" onClick={closeMenu}>Home</a></li>
         <li><a href="#about" onClick={closeMenu}>About</a></li>
         <li><a href="#projects" onClick={closeMenu}>Projetcs</a></li>
+        <li><a href="#skills" onClick={closeMenu}>Skills</a></li>
       </ul>
 
       {/* Tombol hanya tampil di desktop */}
